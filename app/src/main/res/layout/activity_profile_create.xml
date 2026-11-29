@@ -7,4 +7,11 @@
     android:layout_height="match_parent"
     tools:context=".Activities.ProfileCreateActivity">
 
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="This is for profile creation"
+        tools:layout_editor_absoluteX="125dp"
+        tools:layout_editor_absoluteY="201dp" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,6 +1,13 @@
 package com.example.fictuspraediumrealestateapp.Activities;
 
+import android.app.DatePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
+import android.widget.AutoCompleteTextView;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,8 +16,24 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.fictuspraediumrealestateapp.R;
+import com.example.fictuspraediumrealestateapp.models.CustomerData;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class ProfileCreateActivity extends AppCompatActivity {
+
+    private TextInputLayout tilName, tilEmail, tilPhone, tilDob;
+    private TextInputEditText etName, etEmail, etPhone, etAddress, etLicenceNumber, etDob, etAge;
+    private AutoCompleteTextView etState;
+
+    private Date selectedDob = null;
+    private final CustomerData customerData = new CustomerData();
+    private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,8 +42,158 @@ public class ProfileCreateActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profile_create);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            int paddingPx = (int) (24 * getResources().getDisplayMetrics().density);
+            v.setPadding(
+                    systemBars.left + paddingPx,
+                    systemBars.top + paddingPx,
+                    systemBars.right + paddingPx,
+                    systemBars.bottom + paddingPx
+            );
             return insets;
         });
+
+        initViews();
+        setupDatePicker();
+        setupListeners();
+    }
+
+    private void initViews() {
+        tilName = findViewById(R.id.tilName);
+        tilEmail = findViewById(R.id.tilEmail);
+        tilPhone = findViewById(R.id.tilPhone);
+        tilDob = findViewById(R.id.tilDob);
+
+        etName = findViewById(R.id.etName);
+        etEmail = findViewById(R.id.etEmail);
+        etPhone = findViewById(R.id.etPhone);
+        etAddress = findViewById(R.id.etAddress);
+        etState = findViewById(R.id.etState);
+        etLicenceNumber = findViewById(R.id.etLicenceNumber);
+        etDob = findViewById(R.id.etDob);
+        etAge = findViewById(R.id.etAge);
+
+        ArrayAdapter<CharSequence> stateAdapter = ArrayAdapter.createFromResource(
+                this,
+                R.array.australian_states,
+                android.R.layout.simple_dropdown_item_1line
+        );
+        etState.setAdapter(stateAdapter);
+
+        TextView tvLabelName = findViewById(R.id.tvLabelName);
+        TextView tvLabelEmail = findViewById(R.id.tvLabelEmail);
+        TextView tvLabelPhone = findViewById(R.id.tvLabelPhone);
+        TextView tvLabelDob = findViewById(R.id.tvLabelDob);
+
+        if (tvLabelName != null) tvLabelName.setText(getText(R.string.label_name));
+        if (tvLabelEmail != null) tvLabelEmail.setText(getText(R.string.label_email));
+        if (tvLabelPhone != null) tvLabelPhone.setText(getText(R.string.label_phone));
+        if (tvLabelDob != null) tvLabelDob.setText(getText(R.string.label_dob));
+    }
+
+    private void setupDatePicker() {
+        etDob.setOnClickListener(v -> {
+            Calendar calendar = Calendar.getInstance();
+            if (selectedDob != null) {
+                calendar.setTime(selectedDob);
+            }
+
+            DatePickerDialog datePickerDialog = new DatePickerDialog(
+                    ProfileCreateActivity.this,
+                    (view, year, month, dayOfMonth) -> {
+                        Calendar chosenCalendar = Calendar.getInstance();
+                        chosenCalendar.set(year, month, dayOfMonth);
+                        selectedDob = chosenCalendar.getTime();
+
+                        etDob.setText(dateFormat.format(selectedDob));
+                        customerData.setDob(selectedDob);
+                        etAge.setText(String.valueOf(customerData.getAge()));
+                        tilDob.setError(null);
+                    },
+                    calendar.get(Calendar.YEAR),
+                    calendar.get(Calendar.MONTH),
+                    calendar.get(Calendar.DAY_OF_MONTH)
+            );
+            datePickerDialog.getDatePicker().setMaxDate(System.currentTimeMillis());
+            datePickerDialog.show();
+        });
+    }
+
+    private void setupListeners() {
+        Button btnSaveProfile = findViewById(R.id.btnSaveProfile);
+        btnSaveProfile.setOnClickListener(v -> {
+            if (validateForm()) {
+                saveCustomerData();
+                Toast.makeText(this, "Profile Saved Successfully!", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(ProfileCreateActivity.this, CategoryActivity.class);
+                intent.putExtra("customer_data", customerData);
+                startActivity(intent);
+            }
+        });
+    }
+
+    private boolean validateForm() {
+        String name = getTrimmedText(etName);
+        String email = getTrimmedText(etEmail);
+        String phone = getTrimmedText(etPhone);
+
+        boolean isNameValid = !name.isEmpty();
+        if (!isNameValid) {
+            tilName.setError("Full Name is required");
+        } else {
+            tilName.setError(null);
+        }
+
+        boolean isEmailValid = !email.isEmpty() && android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches();
+        if (email.isEmpty()) {
+            tilEmail.setError("Email is required");
+        } else if (!isEmailValid) {
+            tilEmail.setError("Enter a valid email address");
+        } else {
+            tilEmail.setError(null);
+        }
+
+        boolean isPhoneValid = !phone.isEmpty();
+        if (!isPhoneValid) {
+            tilPhone.setError("Phone number is required");
+        } else {
+            tilPhone.setError(null);
+        }
+
+        boolean isDobValid = selectedDob != null;
+        if (!isDobValid) {
+            tilDob.setError("Date of Birth is required");
+        } else {
+            tilDob.setError(null);
+        }
+
+        return isNameValid && isEmailValid && isPhoneValid && isDobValid;
+    }
+
+    private void saveCustomerData() {
+        customerData.setName(getTrimmedText(etName));
+        customerData.setEmail(getTrimmedText(etEmail));
+        customerData.setPhone(getTrimmedText(etPhone));
+        customerData.setAddress(getTrimmedText(etAddress));
+        customerData.setState(getTrimmedText(etState));
+
+        String licenceStr = getTrimmedText(etLicenceNumber);
+        if (!licenceStr.isEmpty()) {
+            try {
+                customerData.setLicenceNumber(Integer.parseInt(licenceStr));
+            } catch (NumberFormatException e) {
+                customerData.setLicenceNumber(null);
+            }
+        } else {
+            customerData.setLicenceNumber(null);
+        }
+
+        customerData.setDob(selectedDob);
+    }
+
+    private String getTrimmedText(TextView textView) {
+        return (textView != null && textView.getText() != null) ? textView.getText().toString().trim() : "";
     }
 }
+
+

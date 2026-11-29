@@ -5,4 +5,39 @@
     <string name="tagline">Feels like home, with Fictus magic</string>
     <string name="privacy_statement">I have read and understand the Privacy statement and agree to the information collection and use of my personal information as stated in the Privacy Policy</string>
     <string name="get_started">Get Started</string>
+
+    <!-- Profile Create Strings -->
+    <string name="create_profile_title">Create Customer Profile</string>
+    <string name="create_profile_subtitle">Please enter customer information below (* indicates required field)</string>
+    <string name="label_name">Full Name <font color="#FF0000">*</font></string>
+    <string name="label_email">Email Address <font color="#FF0000">*</font></string>
+    <string name="label_phone">Phone Number <font color="#FF0000">*</font></string>
+    <string name="label_address">Address</string>
+    <string name="label_state">State</string>
+    <string name="label_licence">Licence Number (Optional)</string>
+    <string name="label_dob">Date of Birth <font color="#FF0000">*</font></string>
+    <string name="label_age">Age</string>
+    <string name="btn_save_profile">Save &amp; Continue</string>
+
+    <!-- Profile Create Placeholders -->
+    <string name="placeholder_name">e.g. John Davis</string>
+    <string name="placeholder_email">e.g. example@email.com</string>
+    <string name="placeholder_phone">e.g. 0412 345 678</string>
+    <string name="placeholder_address">e.g. 123 Main Street, Apt 4B</string>
+    <string name="placeholder_state">Select State</string>
+    <string name="placeholder_licence">e.g. 98765432</string>
+    <string name="placeholder_dob">Select Date of Birth</string>
+    <string name="placeholder_age">Auto-calculated</string>
+
+    <!-- Australian States -->
+    <string-array name="australian_states">
+        <item>NSW (New South Wales)</item>
+        <item>VIC (Victoria)</item>
+        <item>QLD (Queensland)</item>
+        <item>WA (Western Australia)</item>
+        <item>SA (South Australia)</item>
+        <item>TAS (Tasmania)</item>
+        <item>ACT (Australian Capital Territory)</item>
+        <item>NT (Northern Territory)</item>
+    </string-array>
 </resources>

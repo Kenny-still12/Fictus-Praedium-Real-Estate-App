@@ -15,7 +15,7 @@ public class CustomerData implements Serializable {
     private String email;
     private String phone;
     private String address;
-    private int licenceNumber;
+    private Integer licenceNumber; // Optional field
     private String state;
     private Date dob;
     private int age;
@@ -29,10 +29,18 @@ public class CustomerData implements Serializable {
     }
 
     /**
-     * Constructor initializing essential fields.
+     * Constructor without optional licence number.
      */
     public CustomerData(String name, String email, String phone, String address,
-                        int licenceNumber, String state, Date dob) {
+                        String state, Date dob) {
+        this(name, email, phone, address, null, state, dob);
+    }
+
+    /**
+     * Constructor initializing essential fields including optional licence number.
+     */
+    public CustomerData(String name, String email, String phone, String address,
+                        Integer licenceNumber, String state, Date dob) {
         this.name = name;
         this.email = email;
         this.phone = phone;
@@ -47,7 +55,7 @@ public class CustomerData implements Serializable {
      * Full constructor.
      */
     public CustomerData(int id, String name, String email, String phone, String address,
-                        int licenceNumber, String state, Date dob, int age, Date registrationDate) {
+                        Integer licenceNumber, String state, Date dob, int age, Date registrationDate) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -102,11 +110,11 @@ public class CustomerData implements Serializable {
         this.address = address;
     }
 
-    public int getLicenceNumber() {
+    public Integer getLicenceNumber() {
         return licenceNumber;
     }
 
-    public void setLicenceNumber(int licenceNumber) {
+    public void setLicenceNumber(Integer licenceNumber) {
         this.licenceNumber = licenceNumber;
     }
 
@@ -189,8 +197,8 @@ public class CustomerData implements Serializable {
         if (o == null || getClass() != o.getClass()) return false;
         CustomerData that = (CustomerData) o;
         return id == that.id &&
-                licenceNumber == that.licenceNumber &&
                 age == that.age &&
+                Objects.equals(licenceNumber, that.licenceNumber) &&
                 Objects.equals(name, that.name) &&
                 Objects.equals(email, that.email) &&
                 Objects.equals(phone, that.phone) &&
@@ -222,4 +230,5 @@ public class CustomerData implements Serializable {
                 '}';
     }
 }
+
 

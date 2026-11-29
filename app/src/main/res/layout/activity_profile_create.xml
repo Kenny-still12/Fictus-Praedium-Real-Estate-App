@@ -72,8 +72,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:hintEnabled="false"
-                app:startIconDrawable="@android:drawable/ic_menu_myplaces">
+                app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etName"
@@ -101,8 +100,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:hintEnabled="false"
-                app:startIconDrawable="@android:drawable/ic_dialog_email">
+                app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etEmail"
@@ -130,8 +128,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:hintEnabled="false"
-                app:startIconDrawable="@android:drawable/ic_menu_call">
+                app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etPhone"
@@ -159,8 +156,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:hintEnabled="false"
-                app:startIconDrawable="@android:drawable/ic_menu_mapmode">
+                app:hintEnabled="false">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/etAddress"
@@ -292,8 +288,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="2"
                     android:layout_marginEnd="8dp"
-                    app:hintEnabled="false"
-                    app:startIconDrawable="@android:drawable/ic_menu_my_calendar">
+                    app:hintEnabled="false">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/etDob"

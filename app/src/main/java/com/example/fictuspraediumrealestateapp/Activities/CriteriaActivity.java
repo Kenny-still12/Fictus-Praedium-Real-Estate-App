@@ -34,7 +34,7 @@ public class CriteriaActivity extends AppCompatActivity {
     private AutoCompleteTextView etPropertyType;
     private TextInputEditText etSuburb, etPriceRange, etNotes;
     private ImageView ivPhotoPreview;
-    private MaterialButton btnSelectPhoto, btnRemovePhoto, btnAddProperty, btnSaveAndContinue;
+    private MaterialButton btnSelectPhoto, btnRemovePhoto, btnAddProperty, btnBackToCategory, btnSaveAndContinue;
     private TextView tvCategoryBadge, tvAddedPropertiesHeader, tvEmptyPropertiesNotice;
     private RecyclerView rvProperties;
 
@@ -115,6 +115,7 @@ public class CriteriaActivity extends AppCompatActivity {
         btnSelectPhoto = findViewById(R.id.btnSelectPhoto);
         btnRemovePhoto = findViewById(R.id.btnRemovePhoto);
         btnAddProperty = findViewById(R.id.btnAddProperty);
+        btnBackToCategory = findViewById(R.id.btnBackToCategory);
         btnSaveAndContinue = findViewById(R.id.btnSaveAndContinue);
 
         tvCategoryBadge = findViewById(R.id.tvCategoryBadge);
@@ -149,6 +150,8 @@ public class CriteriaActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        btnBackToCategory.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+
         btnSelectPhoto.setOnClickListener(v -> photoPickerLauncher.launch("image/*"));
 
         btnRemovePhoto.setOnClickListener(v -> {

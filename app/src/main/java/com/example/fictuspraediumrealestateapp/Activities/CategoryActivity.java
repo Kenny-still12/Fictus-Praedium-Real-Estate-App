@@ -22,7 +22,7 @@ public class CategoryActivity extends AppCompatActivity {
 
     private MaterialCardView cardBuy, cardSell, cardRent;
     private RadioButton rbBuy, rbSell, rbRent;
-    private MaterialButton btnContinueToCriteria;
+    private MaterialButton btnBackToProfile, btnContinueToCriteria;
 
     private CustomerData customerData;
     private String selectedCategory = null;
@@ -68,6 +68,7 @@ public class CategoryActivity extends AppCompatActivity {
         rbSell = findViewById(R.id.rbSell);
         rbRent = findViewById(R.id.rbRent);
 
+        btnBackToProfile = findViewById(R.id.btnBackToProfile);
         btnContinueToCriteria = findViewById(R.id.btnContinueToCriteria);
     }
 
@@ -109,6 +110,8 @@ public class CategoryActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
+        btnBackToProfile.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+
         btnContinueToCriteria.setOnClickListener(v -> {
             if (selectedCategory == null) {
                 Toast.makeText(this, R.string.error_select_category, Toast.LENGTH_SHORT).show();

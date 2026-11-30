@@ -76,6 +76,10 @@
     <string name="property_added_success">Property added successfully!</string>
     <string name="property_removed_success">Property removed</string>
 
+    <!-- General Navigation -->
+    <string name="btn_back">Back</string>
+    <string name="btn_next">Next</string>
+
     <!-- Property Types -->
     <string-array name="property_types">
         <item>House</item>

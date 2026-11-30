@@ -40,4 +40,50 @@
         <item>ACT (Australian Capital Territory)</item>
         <item>NT (Northern Territory)</item>
     </string-array>
+
+    <!-- Category Activity Strings -->
+    <string name="title_category">Select Category</string>
+    <string name="subtitle_category">Choose what the customer wants to do</string>
+    <string name="category_buy">Buy Property</string>
+    <string name="category_buy_desc">Looking to purchase real estate</string>
+    <string name="category_sell">Sell Property</string>
+    <string name="category_sell_desc">Looking to put real estate on the market</string>
+    <string name="category_rent">Rent Property</string>
+    <string name="category_rent_desc">Looking to lease or rent real estate</string>
+    <string name="btn_continue_to_criteria">Continue to Criteria</string>
+    <string name="error_select_category">Please select a category to continue</string>
+
+    <!-- Criteria Activity Strings -->
+    <string name="title_criteria">Property Criteria</string>
+    <string name="subtitle_criteria">Enter property criteria and attach photo (* indicates required field)</string>
+    <string name="label_property_type">Property Type <font color="#FF0000">*</font></string>
+    <string name="placeholder_property_type">Select Property Type</string>
+    <string name="label_suburb">Suburb <font color="#FF0000">*</font></string>
+    <string name="placeholder_suburb">e.g. Richmond, South Yarra</string>
+    <string name="label_price_range">Price Range <font color="#FF0000">*</font></string>
+    <string name="placeholder_price_range">e.g. $500,000 - $750,000</string>
+    <string name="label_notes">Notes</string>
+    <string name="placeholder_notes">Enter any special requests, features, or details...</string>
+    <string name="label_property_photo">Property Photo</string>
+    <string name="btn_select_photo">Select Photo</string>
+    <string name="btn_change_photo">Change Photo</string>
+    <string name="btn_remove_photo">Remove Photo</string>
+    <string name="btn_add_property">Add Property</string>
+    <string name="label_added_properties">Added Properties</string>
+    <string name="empty_properties_notice">No properties added yet. Fill the form above and tap \'Add Property\'.</string>
+    <string name="btn_save_continue_summary">Save &amp; Continue</string>
+    <string name="error_no_properties">Please add at least one property before continuing</string>
+    <string name="property_added_success">Property added successfully!</string>
+    <string name="property_removed_success">Property removed</string>
+
+    <!-- Property Types -->
+    <string-array name="property_types">
+        <item>House</item>
+        <item>Apartment</item>
+        <item>Townhouse</item>
+        <item>Land</item>
+        <item>Commercial</item>
+        <item>Villa</item>
+        <item>Studio</item>
+    </string-array>
 </resources>

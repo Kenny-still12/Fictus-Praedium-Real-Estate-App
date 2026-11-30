@@ -1,8 +1,10 @@
 package com.example.fictuspraediumrealestateapp.models;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -20,6 +22,8 @@ public class CustomerData implements Serializable {
     private Date dob;
     private int age;
     private Date registrationDate;
+    private String selectedCategory; // Buy, Sell, Rent
+    private List<PropertyData> properties = new ArrayList<>();
 
     /**
      * Default constructor.
@@ -149,6 +153,40 @@ public class CustomerData implements Serializable {
 
     public void setRegistrationDate(Date registrationDate) {
         this.registrationDate = registrationDate;
+    }
+
+    public String getSelectedCategory() {
+        return selectedCategory;
+    }
+
+    public void setSelectedCategory(String selectedCategory) {
+        this.selectedCategory = selectedCategory;
+    }
+
+    public List<PropertyData> getProperties() {
+        if (properties == null) {
+            properties = new ArrayList<>();
+        }
+        return properties;
+    }
+
+    public void setProperties(List<PropertyData> properties) {
+        this.properties = properties != null ? properties : new ArrayList<>();
+    }
+
+    public void addProperty(PropertyData property) {
+        if (properties == null) {
+            properties = new ArrayList<>();
+        }
+        if (property != null) {
+            properties.add(property);
+        }
+    }
+
+    public void removeProperty(PropertyData property) {
+        if (properties != null) {
+            properties.remove(property);
+        }
     }
 
     // Helper Methods

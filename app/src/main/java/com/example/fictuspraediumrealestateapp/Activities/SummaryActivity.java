@@ -28,9 +28,9 @@ import java.util.Locale;
 public class SummaryActivity extends AppCompatActivity {
 
     private TextView tvSummaryName, tvSummaryEmail, tvSummaryPhone, tvSummaryAddress,
-            tvSummaryDobAge, tvSummaryLicence, tvSummaryCategoryBadge, tvSummaryPropertiesHeader;
+            tvSummaryDobAge, tvSummaryLicence, tvSummaryPropertiesHeader;
     private RecyclerView rvSummaryProperties;
-    private MaterialButton btnEditProfile, btnEditCategory, btnEditCriteria;
+    private MaterialButton btnEditProfile, btnEditCriteria;
     private MaterialButton btnServiceNsw, btnFairTrading, btnAustrac;
     private MaterialButton btnBackToCriteria, btnConfirmFinish;
 
@@ -111,13 +111,11 @@ public class SummaryActivity extends AppCompatActivity {
         tvSummaryAddress = findViewById(R.id.tvSummaryAddress);
         tvSummaryDobAge = findViewById(R.id.tvSummaryDobAge);
         tvSummaryLicence = findViewById(R.id.tvSummaryLicence);
-        tvSummaryCategoryBadge = findViewById(R.id.tvSummaryCategoryBadge);
         tvSummaryPropertiesHeader = findViewById(R.id.tvSummaryPropertiesHeader);
 
         rvSummaryProperties = findViewById(R.id.rvSummaryProperties);
 
         btnEditProfile = findViewById(R.id.btnEditProfile);
-        btnEditCategory = findViewById(R.id.btnEditCategory);
         btnEditCriteria = findViewById(R.id.btnEditCriteria);
 
         btnServiceNsw = findViewById(R.id.btnServiceNsw);
@@ -154,9 +152,6 @@ public class SummaryActivity extends AppCompatActivity {
         tvSummaryAddress.setText(fullAddress);
         tvSummaryDobAge.setText(dobAgeText);
         tvSummaryLicence.setText(licenceStr);
-
-        String category = customerData.getSelectedCategory() != null ? customerData.getSelectedCategory() : "Not Selected";
-        tvSummaryCategoryBadge.setText(category);
     }
 
     private void setupPropertiesRecyclerView() {
@@ -172,12 +167,6 @@ public class SummaryActivity extends AppCompatActivity {
     private void setupListeners() {
         btnEditProfile.setOnClickListener(v -> {
             Intent intent = new Intent(SummaryActivity.this, ProfileCreateActivity.class);
-            intent.putExtra("customer_data", customerData);
-            editLauncher.launch(intent);
-        });
-
-        btnEditCategory.setOnClickListener(v -> {
-            Intent intent = new Intent(SummaryActivity.this, CategoryActivity.class);
             intent.putExtra("customer_data", customerData);
             editLauncher.launch(intent);
         });

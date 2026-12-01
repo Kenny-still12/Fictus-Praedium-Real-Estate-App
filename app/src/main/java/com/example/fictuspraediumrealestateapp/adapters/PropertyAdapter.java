@@ -1,6 +1,8 @@
 package com.example.fictuspraediumrealestateapp.adapters;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -51,6 +53,23 @@ public class PropertyAdapter extends RecyclerView.Adapter<PropertyAdapter.Proper
         String notes = property.getNotes() != null ? property.getNotes() : "";
 
         holder.tvPropertyCategory.setText(category);
+
+        GradientDrawable badgeDrawable = new GradientDrawable();
+        badgeDrawable.setShape(GradientDrawable.RECTANGLE);
+        badgeDrawable.setCornerRadius(context.getResources().getDisplayMetrics().density * 8);
+        int badgeColor;
+        if ("Buy".equalsIgnoreCase(category)) {
+            badgeColor = Color.parseColor("#1976D2"); // Rich Blue
+        } else if ("Sell".equalsIgnoreCase(category)) {
+            badgeColor = Color.parseColor("#388E3C"); // Rich Green
+        } else if ("Rent".equalsIgnoreCase(category)) {
+            badgeColor = Color.parseColor("#F57C00"); // Rich Orange
+        } else {
+            badgeColor = Color.parseColor("#6200EE"); // Primary
+        }
+        badgeDrawable.setColor(badgeColor);
+        holder.tvPropertyCategory.setBackground(badgeDrawable);
+        holder.tvPropertyCategory.setTextColor(Color.WHITE);
 
         String title = type + (!type.isEmpty() && !suburb.isEmpty() ? " in " : "") + suburb;
         holder.tvPropertyTitle.setText(title);

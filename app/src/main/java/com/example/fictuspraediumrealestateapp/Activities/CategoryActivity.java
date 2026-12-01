@@ -7,6 +7,8 @@ import android.widget.RadioButton;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -25,12 +27,33 @@ public class CategoryActivity extends AppCompatActivity {
 
     private CustomerData customerData;
     private String selectedCategory = null;
+    private ActivityResultLauncher<Intent> criteriaLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_category);
+
+        criteriaLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        CustomerData updatedData;
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                            updatedData = result.getData().getSerializableExtra("customer_data", CustomerData.class);
+                        } else {
+                            updatedData = (CustomerData) result.getData().getSerializableExtra("customer_data");
+                        }
+                        if (updatedData != null) {
+                            customerData = updatedData;
+                            if (customerData.getSelectedCategory() != null) {
+                                selectCategory(customerData.getSelectedCategory());
+                            }
+                        }
+                    }
+                }
+        );
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -87,6 +110,7 @@ public class CategoryActivity extends AppCompatActivity {
 
     private void selectCategory(String category) {
         selectedCategory = category;
+        customerData.setSelectedCategory(category);
 
         int primaryColor = fetchPrimaryColor();
         int defaultStrokeColor = Color.parseColor("#E0E0E0");
@@ -129,7 +153,7 @@ public class CategoryActivity extends AppCompatActivity {
 
             Intent intent = new Intent(CategoryActivity.this, CriteriaActivity.class);
             intent.putExtra("customer_data", customerData);
-            startActivity(intent);
+            criteriaLauncher.launch(intent);
         });
     }
 }

@@ -80,6 +80,20 @@ public class CriteriaActivity extends AppCompatActivity {
         setupListeners();
         updateCategoryBadge();
         updatePropertiesListUI();
+
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                returnResultAndFinish();
+            }
+        });
+    }
+
+    private void returnResultAndFinish() {
+        Intent intent = new Intent();
+        intent.putExtra("customer_data", customerData);
+        setResult(RESULT_OK, intent);
+        finish();
     }
 
     private void registerPhotoPicker() {
@@ -130,9 +144,17 @@ public class CriteriaActivity extends AppCompatActivity {
     private void updateCategoryBadge() {
         String category = customerData.getSelectedCategory();
         if (category != null && !category.isEmpty()) {
-            tvCategoryBadge.setText("Category: " + category);
+            if ("Buy".equalsIgnoreCase(category)) {
+                tvCategoryBadge.setText("Looking to Buy — Property Criteria");
+            } else if ("Sell".equalsIgnoreCase(category)) {
+                tvCategoryBadge.setText("Looking to Sell — Property Criteria");
+            } else if ("Rent".equalsIgnoreCase(category)) {
+                tvCategoryBadge.setText("Looking to Rent — Property Criteria");
+            } else {
+                tvCategoryBadge.setText("Category: " + category);
+            }
         } else {
-            tvCategoryBadge.setText("Category: Any");
+            tvCategoryBadge.setText("Category: Any — Property Criteria");
         }
     }
 
@@ -153,7 +175,7 @@ public class CriteriaActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        btnBackToCategory.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        btnBackToCategory.setOnClickListener(v -> returnResultAndFinish());
 
         btnSelectPhoto.setOnClickListener(v -> photoPickerLauncher.launch("image/*"));
 

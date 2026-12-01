@@ -8,6 +8,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -33,6 +35,7 @@ public class SummaryActivity extends AppCompatActivity {
     private MaterialButton btnBackToCriteria, btnConfirmFinish;
 
     private CustomerData customerData;
+    private ActivityResultLauncher<Intent> editLauncher;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
     @Override
@@ -40,6 +43,25 @@ public class SummaryActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_summary);
+
+        editLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                        CustomerData updatedData;
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            updatedData = result.getData().getSerializableExtra("customer_data", CustomerData.class);
+                        } else {
+                            updatedData = (CustomerData) result.getData().getSerializableExtra("customer_data");
+                        }
+                        if (updatedData != null) {
+                            customerData = updatedData;
+                            displayCustomerDetails();
+                            setupPropertiesRecyclerView();
+                        }
+                    }
+                }
+        );
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -70,6 +92,16 @@ public class SummaryActivity extends AppCompatActivity {
         displayCustomerDetails();
         setupPropertiesRecyclerView();
         setupListeners();
+
+        getOnBackPressedDispatcher().addCallback(this, new androidx.activity.OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                Intent intent = new Intent();
+                intent.putExtra("customer_data", customerData);
+                setResult(RESULT_OK, intent);
+                finish();
+            }
+        });
     }
 
     private void initViews() {
@@ -141,26 +173,31 @@ public class SummaryActivity extends AppCompatActivity {
         btnEditProfile.setOnClickListener(v -> {
             Intent intent = new Intent(SummaryActivity.this, ProfileCreateActivity.class);
             intent.putExtra("customer_data", customerData);
-            startActivity(intent);
+            editLauncher.launch(intent);
         });
 
         btnEditCategory.setOnClickListener(v -> {
             Intent intent = new Intent(SummaryActivity.this, CategoryActivity.class);
             intent.putExtra("customer_data", customerData);
-            startActivity(intent);
+            editLauncher.launch(intent);
         });
 
         btnEditCriteria.setOnClickListener(v -> {
             Intent intent = new Intent(SummaryActivity.this, CriteriaActivity.class);
             intent.putExtra("customer_data", customerData);
-            startActivity(intent);
+            editLauncher.launch(intent);
         });
 
         btnServiceNsw.setOnClickListener(v -> openWebUrl("https://www.service.nsw.gov.au/"));
         btnFairTrading.setOnClickListener(v -> openWebUrl("https://www.fairtrading.nsw.gov.au/"));
         btnAustrac.setOnClickListener(v -> openWebUrl("https://www.austrac.gov.au/"));
 
-        btnBackToCriteria.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        btnBackToCriteria.setOnClickListener(v -> {
+            Intent intent = new Intent();
+            intent.putExtra("customer_data", customerData);
+            setResult(RESULT_OK, intent);
+            finish();
+        });
 
         btnConfirmFinish.setOnClickListener(v -> {
             Toast.makeText(this, R.string.toast_registration_complete, Toast.LENGTH_LONG).show();

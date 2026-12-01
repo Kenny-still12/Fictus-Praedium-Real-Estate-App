@@ -1,0 +1,4 @@
+- [ ] Implement Activity Result passing between `CategoryActivity` and `CriteriaActivity` to persist properties when navigating back
+- [ ] Enhance `CriteriaActivity` UI and category-specific context dynamically based on the selected category (Buy, Sell, Rent)
+- [ ] Update `SummaryActivity` edit and back navigation flows to maintain data integrity
+- [ ] Build and verify with `gradle_build("app:assembleDebug")`

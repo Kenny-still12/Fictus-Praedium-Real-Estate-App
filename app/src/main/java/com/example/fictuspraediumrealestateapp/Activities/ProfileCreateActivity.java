@@ -32,7 +32,7 @@ public class ProfileCreateActivity extends AppCompatActivity {
     private AutoCompleteTextView etState;
 
     private Date selectedDob = null;
-    private final CustomerData customerData = new CustomerData();
+    private CustomerData customerData = new CustomerData();
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
 
     @Override
@@ -53,8 +53,35 @@ public class ProfileCreateActivity extends AppCompatActivity {
         });
 
         initViews();
+        checkAndPopulateExistingData();
         setupDatePicker();
         setupListeners();
+    }
+
+    private void checkAndPopulateExistingData() {
+        Bundle extras = getIntent() != null ? getIntent().getExtras() : null;
+        if (extras != null && extras.containsKey("customer_data")) {
+            CustomerData existingData;
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                existingData = extras.getSerializable("customer_data", CustomerData.class);
+            } else {
+                existingData = (CustomerData) extras.getSerializable("customer_data");
+            }
+            if (existingData != null) {
+                this.customerData = existingData;
+                if (customerData.getName() != null) etName.setText(customerData.getName());
+                if (customerData.getEmail() != null) etEmail.setText(customerData.getEmail());
+                if (customerData.getPhone() != null) etPhone.setText(customerData.getPhone());
+                if (customerData.getAddress() != null) etAddress.setText(customerData.getAddress());
+                if (customerData.getState() != null) etState.setText(customerData.getState(), false);
+                if (customerData.getLicenceNumber() != null) etLicenceNumber.setText(String.valueOf(customerData.getLicenceNumber()));
+                if (customerData.getDob() != null) {
+                    selectedDob = customerData.getDob();
+                    etDob.setText(dateFormat.format(selectedDob));
+                    etAge.setText(String.valueOf(customerData.getAge()));
+                }
+            }
+        }
     }
 
     private void initViews() {

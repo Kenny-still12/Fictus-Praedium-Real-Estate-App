@@ -80,6 +80,19 @@
     <string name="btn_back">Back</string>
     <string name="btn_next">Next</string>
 
+    <!-- Summary Activity Strings -->
+    <string name="title_summary">Summary &amp; Review</string>
+    <string name="subtitle_summary">Review customer details and property preferences</string>
+    <string name="label_customer_info">Customer Profile Information</string>
+    <string name="label_property_summary_header">Property Preferences</string>
+    <string name="btn_confirm_finish">Confirm &amp; Finish</string>
+    <string name="toast_registration_complete">Registration &amp; Property Preference Completed!</string>
+    <string name="btn_edit">Edit</string>
+    <string name="label_external_resources">External Regulatory &amp; Government Services</string>
+    <string name="label_service_nsw">Service NSW</string>
+    <string name="label_fair_trading">NSW Fair Trading</string>
+    <string name="label_austrac">AUSTRAC</string>
+
     <!-- Property Types -->
     <string-array name="property_types">
         <item>House</item>

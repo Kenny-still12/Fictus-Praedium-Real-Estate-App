@@ -75,12 +75,17 @@ public class PropertyAdapter extends RecyclerView.Adapter<PropertyAdapter.Proper
             holder.ivPropertyPhoto.setImageResource(R.drawable.ic_launcher_foreground);
         }
 
-        holder.btnRemoveProperty.setOnClickListener(v -> {
-            int currentPos = holder.getBindingAdapterPosition();
-            if (currentPos != RecyclerView.NO_POSITION && removeListener != null) {
-                removeListener.onRemove(property, currentPos);
-            }
-        });
+        if (removeListener == null) {
+            holder.btnRemoveProperty.setVisibility(View.GONE);
+        } else {
+            holder.btnRemoveProperty.setVisibility(View.VISIBLE);
+            holder.btnRemoveProperty.setOnClickListener(v -> {
+                int currentPos = holder.getBindingAdapterPosition();
+                if (currentPos != RecyclerView.NO_POSITION) {
+                    removeListener.onRemove(property, currentPos);
+                }
+            });
+        }
     }
 
     @Override

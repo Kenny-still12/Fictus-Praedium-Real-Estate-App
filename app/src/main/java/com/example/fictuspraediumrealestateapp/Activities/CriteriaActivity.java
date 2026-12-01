@@ -13,7 +13,6 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -62,10 +61,14 @@ public class CriteriaActivity extends AppCompatActivity {
             return insets;
         });
 
-        // Retrieve customer data
-        Intent intent = getIntent();
-        if (intent != null && intent.hasExtra("customer_data")) {
-            customerData = IntentCompat.getSerializableExtra(intent, "customer_data", CustomerData.class);
+        // Retrieve customer data using getIntent().getExtras()
+        Bundle extras = getIntent() != null ? getIntent().getExtras() : null;
+        if (extras != null && extras.containsKey("customer_data")) {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                customerData = extras.getSerializable("customer_data", CustomerData.class);
+            } else {
+                customerData = (CustomerData) extras.getSerializable("customer_data");
+            }
         }
         if (customerData == null) {
             customerData = new CustomerData();

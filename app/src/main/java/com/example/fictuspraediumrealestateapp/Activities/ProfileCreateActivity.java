@@ -79,6 +79,9 @@ public class ProfileCreateActivity extends AppCompatActivity {
                     selectedDob = customerData.getDob();
                     etDob.setText(dateFormat.format(selectedDob));
                     etAge.setText(String.valueOf(customerData.getAge()));
+                    if (!customerData.isAdult()) {
+                        tilDob.setError(getString(R.string.error_dob_min_age));
+                    }
                 }
             }
         }
@@ -134,7 +137,12 @@ public class ProfileCreateActivity extends AppCompatActivity {
                         etDob.setText(dateFormat.format(selectedDob));
                         customerData.setDob(selectedDob);
                         etAge.setText(String.valueOf(customerData.getAge()));
-                        tilDob.setError(null);
+
+                        if (!customerData.isAdult()) {
+                            tilDob.setError(getString(R.string.error_dob_min_age));
+                        } else {
+                            tilDob.setError(null);
+                        }
                     },
                     calendar.get(Calendar.YEAR),
                     calendar.get(Calendar.MONTH),
@@ -187,11 +195,16 @@ public class ProfileCreateActivity extends AppCompatActivity {
             tilPhone.setError(null);
         }
 
-        boolean isDobValid = selectedDob != null;
-        if (!isDobValid) {
-            tilDob.setError("Date of Birth is required");
+        boolean isDobValid;
+        if (selectedDob == null) {
+            tilDob.setError(getString(R.string.error_dob_required));
+            isDobValid = false;
+        } else if (!customerData.isAdult()) {
+            tilDob.setError(getString(R.string.error_dob_min_age));
+            isDobValid = false;
         } else {
             tilDob.setError(null);
+            isDobValid = true;
         }
 
         return isNameValid && isEmailValid && isPhoneValid && isDobValid;

@@ -189,6 +189,8 @@ public class CustomerData implements Serializable {
         }
     }
 
+    public static final int MIN_ADULT_AGE = 18;
+
     // Helper Methods
 
     /**
@@ -207,10 +209,21 @@ public class CustomerData implements Serializable {
         Calendar today = Calendar.getInstance();
 
         int diffYears = today.get(Calendar.YEAR) - dobCalendar.get(Calendar.YEAR);
-        boolean hasnottHadBirthdayThisYear = today.get(Calendar.DAY_OF_YEAR) < dobCalendar.get(Calendar.DAY_OF_YEAR);
+        boolean hasnottHadBirthdayThisYear = today.get(Calendar.MONTH) < dobCalendar.get(Calendar.MONTH) ||
+                (today.get(Calendar.MONTH) == dobCalendar.get(Calendar.MONTH) &&
+                        today.get(Calendar.DAY_OF_MONTH) < dobCalendar.get(Calendar.DAY_OF_MONTH));
         int calculatedAge = hasnottHadBirthdayThisYear ? diffYears - 1 : diffYears;
 
         return Math.max(0, calculatedAge);
+    }
+
+    /**
+     * Checks if the customer is an adult (at least 18 years old).
+     *
+     * @return true if age is 18 or older, false otherwise
+     */
+    public boolean isAdult() {
+        return getAge() >= MIN_ADULT_AGE;
     }
 
     /**
@@ -221,12 +234,13 @@ public class CustomerData implements Serializable {
     }
 
     /**
-     * Basic validation to check if customer details are complete.
+     * Basic validation to check if customer details are complete and user is an adult.
      */
     public boolean isValid() {
         return name != null && !name.trim().isEmpty() &&
                email != null && !email.trim().isEmpty() &&
-               phone != null && !phone.trim().isEmpty();
+               phone != null && !phone.trim().isEmpty() &&
+               dob != null && isAdult();
     }
 
     @Override

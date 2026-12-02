@@ -31,6 +31,10 @@
     <string name="placeholder_dob">Select Date of Birth</string>
     <string name="placeholder_age">Auto-calculated</string>
 
+    <!-- Profile Create Errors -->
+    <string name="error_dob_required">Date of Birth is required</string>
+    <string name="error_dob_min_age">You must be at least 18 years old to use this app</string>
+
     <!-- Australian States -->
     <string-array name="australian_states">
         <item>NSW (New South Wales)</item>

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -30,16 +31,24 @@ public class WelcomeActivity extends AppCompatActivity {
         CheckBox cbPrivacy = findViewById(R.id.cbPrivacy);
         Button btnGetStarted = findViewById(R.id.btnGetStarted);
 
-        // Disable button initially unless checkbox is checked
-        btnGetStarted.setEnabled(cbPrivacy.isChecked());
+        // Set initial dimmed state if checkbox is unchecked, keeping button visible
+        updateButtonState(btnGetStarted, cbPrivacy.isChecked());
 
-        // Toggle button enabled state when checkbox is ticked
-        cbPrivacy.setOnCheckedChangeListener((buttonView, isChecked) -> btnGetStarted.setEnabled(isChecked));
+        // Toggle button dimness when checkbox state changes
+        cbPrivacy.setOnCheckedChangeListener((buttonView, isChecked) -> updateButtonState(btnGetStarted, isChecked));
 
-        // Start ProfileCreateActivity when button is clicked
+        // Start ProfileCreateActivity when clicked if checked, otherwise show notice Toast
         btnGetStarted.setOnClickListener(v -> {
+            if (!cbPrivacy.isChecked()) {
+                Toast.makeText(this, "Please agree to the Privacy statement to continue", Toast.LENGTH_SHORT).show();
+                return;
+            }
             Intent intent = new Intent(WelcomeActivity.this, ProfileCreateActivity.class);
             startActivity(intent);
         });
     }
+
+    private void updateButtonState(Button button, boolean isChecked) {
+        button.setAlpha(isChecked ? 1.0f : 0.5f);
     }
+}

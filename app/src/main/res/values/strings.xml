@@ -4,6 +4,8 @@
     <string name="real_estate">REAL ESTATE</string>
     <string name="tagline">Feels like home, with Fictus magic</string>
     <string name="privacy_statement">I have read and understand the Privacy statement and agree to the information collection and use of my personal information as stated in the Privacy Policy</string>
+    <string name="title_privacy_policy">Privacy Statement</string>
+    <string name="full_privacy_statement">Fictus Praedium - Real Estate App | Operated by Fictus Praedium | Last updated: May 2024\n\nFictus Praedium is a fictional app and company created for illustrative purposes.\n\nFictus Praedium (\"we\", \"us\", \"our\") operates a real estate listing platform connecting buyers, renters, sellers, landlords and agents. We handle your personal information in line with the Privacy Act 1988 (Cth) and the Australian Privacy Principles (APPs), and, where we serve people in the EEA or UK, the General Data Protection Regulation (GDPR). We collect information you provide (such as your name, contact details, identity documents, property listings and rental or purchase applications), information collected automatically (device data, usage activity, location with your permission, and cookies), and information from third parties such as agents, referees, identity and credit providers, and public registers.\n\nWe collect and use this information only where reasonably necessary: to provide the service, verify identities, prevent fraud, support customers, and comply with the law. We also use it for research and product improvement, analysing usage and market trends, and de-identifying or aggregating data where practical. With our business partners (such as conveyancers, mortgage brokers, inspection providers and insurers), we use it to deliver better, more integrated solutions. For GDPR-covered users, our legal bases are contract, legal obligation, legitimate interests, and consent where required.\n\nWe may disclose your information to government agencies and regulators, including AUSTRAC, Service NSW and NSW Fair Trading, where required or authorised by law or reasonably necessary for reporting and compliance. We also share it with partners and service providers (such as hosting, payment, verification and analytics providers) and with agents or landlords when you enquire about or apply for a property. Some recipients are located overseas, and we take reasonable steps under APP 8 to ensure they protect your information. We do not sell your personal information.\n\nWith your consent where required (including under the Spam Act 2003 and GDPR), we may use your contact details and usage data to send promotions and offers from us and selected partners, and to show personalised advertising. You can opt out at any time through the unsubscribe link, your in-app settings or your cookie preferences. We protect your information with encryption, access controls and security monitoring, keep it only as long as needed or legally required, and notify you and the OAIC of any eligible data breach.\n\nYou may request access to or correction of your information, opt out of direct marketing, and, under the GDPR, request erasure, restriction, portability or withdraw consent. Our app is not intended for anyone under 18. To exercise your rights or make a complaint, contact our Privacy Officer at privacy@fictuspraedium.example. If you are unsatisfied with our response, you may contact the OAIC (oaic.gov.au) or your local data protection authority.</string>
     <string name="get_started">Get Started</string>
 
     <!-- Profile Create Strings -->
@@ -62,6 +64,14 @@
     <string name="placeholder_suburb">e.g. Richmond, South Yarra</string>
     <string name="label_price_range">Price Range <font color="#FF0000">*</font></string>
     <string name="placeholder_price_range">e.g. $500,000 - $750,000</string>
+    <string name="default_price_range">$250,000 - $1,000,000</string>
+    <string name="default_price_min_limit">$50,000</string>
+    <string name="default_price_max_limit">$3,000,000+</string>
+
+    <array name="initial_price_range_values">
+        <item>250000</item>
+        <item>1000000</item>
+    </array>
     <string name="label_notes">Notes</string>
     <string name="placeholder_notes">Enter any special requests, features, or details...</string>
     <string name="label_property_photo">Property Photo</string>

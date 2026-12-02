@@ -24,14 +24,21 @@ import com.example.fictuspraediumrealestateapp.adapters.PropertyAdapter;
 import com.example.fictuspraediumrealestateapp.models.CustomerData;
 import com.example.fictuspraediumrealestateapp.models.PropertyData;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.slider.RangeSlider;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
+
 public class CriteriaActivity extends AppCompatActivity {
 
-    private TextInputLayout tilPropertyType, tilSuburb, tilPriceRange, tilNotes;
+    private TextInputLayout tilPropertyType, tilSuburb, tilNotes;
     private AutoCompleteTextView etPropertyType;
-    private TextInputEditText etSuburb, etPriceRange, etNotes;
+    private TextInputEditText etSuburb, etNotes;
+    private RangeSlider rangeSliderPrice;
+    private TextView tvSelectedPriceRange, tvPriceMinLimit, tvPriceMaxLimit;
     private ImageView ivPhotoPreview;
     private MaterialButton btnSelectPhoto, btnRemovePhoto, btnAddProperty, btnBackToCategory, btnSaveAndContinue;
     private TextView tvCategoryBadge, tvAddedPropertiesHeader, tvEmptyPropertiesNotice;
@@ -40,6 +47,8 @@ public class CriteriaActivity extends AppCompatActivity {
     private CustomerData customerData;
     private PropertyAdapter propertyAdapter;
     private Uri selectedPhotoUri = null;
+    private float defaultMinPrice, defaultMaxPrice;
+    private boolean isRentCategory = false;
 
     private ActivityResultLauncher<String> photoPickerLauncher;
 
@@ -76,6 +85,7 @@ public class CriteriaActivity extends AppCompatActivity {
 
         registerPhotoPicker();
         initViews();
+        setupPriceRangeSlider();
         setupRecyclerView();
         setupListeners();
         updateCategoryBadge();
@@ -120,13 +130,16 @@ public class CriteriaActivity extends AppCompatActivity {
     private void initViews() {
         tilPropertyType = findViewById(R.id.tilPropertyType);
         tilSuburb = findViewById(R.id.tilSuburb);
-        tilPriceRange = findViewById(R.id.tilPriceRange);
         tilNotes = findViewById(R.id.tilNotes);
 
         etPropertyType = findViewById(R.id.etPropertyType);
         etSuburb = findViewById(R.id.etSuburb);
-        etPriceRange = findViewById(R.id.etPriceRange);
         etNotes = findViewById(R.id.etNotes);
+
+        rangeSliderPrice = findViewById(R.id.rangeSliderPrice);
+        tvSelectedPriceRange = findViewById(R.id.tvSelectedPriceRange);
+        tvPriceMinLimit = findViewById(R.id.tvPriceMinLimit);
+        tvPriceMaxLimit = findViewById(R.id.tvPriceMaxLimit);
 
         ivPhotoPreview = findViewById(R.id.ivPhotoPreview);
         btnSelectPhoto = findViewById(R.id.btnSelectPhoto);
@@ -139,6 +152,67 @@ public class CriteriaActivity extends AppCompatActivity {
         tvAddedPropertiesHeader = findViewById(R.id.tvAddedPropertiesHeader);
         tvEmptyPropertiesNotice = findViewById(R.id.tvEmptyPropertiesNotice);
         rvProperties = findViewById(R.id.rvProperties);
+    }
+
+    private void setupPriceRangeSlider() {
+        String category = customerData.getSelectedCategory();
+        isRentCategory = "Rent".equalsIgnoreCase(category);
+
+        float minVal, maxVal, step, initMin, initMax;
+        if (isRentCategory) {
+            minVal = 100f;
+            maxVal = 3000f;
+            step = 50f;
+            initMin = 300f;
+            initMax = 1000f;
+        } else {
+            minVal = 50000f;
+            maxVal = 3000000f;
+            step = 25000f;
+            initMin = 250000f;
+            initMax = 1000000f;
+        }
+
+        defaultMinPrice = initMin;
+        defaultMaxPrice = initMax;
+
+        rangeSliderPrice.setValueFrom(minVal);
+        rangeSliderPrice.setValueTo(maxVal);
+        rangeSliderPrice.setStepSize(step);
+        rangeSliderPrice.setValues(initMin, initMax);
+
+        tvPriceMinLimit.setText(formatPriceValue(minVal, false));
+        tvPriceMaxLimit.setText(formatPriceValue(maxVal, true));
+
+        updatePriceRangeDisplay();
+
+        rangeSliderPrice.addOnChangeListener((slider, value, fromUser) -> updatePriceRangeDisplay());
+    }
+
+    private String formatPriceValue(float value, boolean isMaxLimit) {
+        long price = Math.round(value);
+        NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.US);
+        formatter.setMaximumFractionDigits(0);
+        StringBuilder builder = new StringBuilder(formatter.format(price));
+
+        float maxVal = rangeSliderPrice.getValueTo();
+        if (isMaxLimit || value >= maxVal) {
+            builder.append("+");
+        }
+        if (isRentCategory) {
+            builder.append("/wk");
+        }
+        return builder.toString();
+    }
+
+    private void updatePriceRangeDisplay() {
+        List<Float> values = rangeSliderPrice.getValues();
+        if (values.size() >= 2) {
+            float min = values.get(0);
+            float max = values.get(1);
+            String displayStr = formatPriceValue(min, false) + " - " + formatPriceValue(max, false);
+            tvSelectedPriceRange.setText(displayStr);
+        }
     }
 
     private void updateCategoryBadge() {
@@ -206,7 +280,6 @@ public class CriteriaActivity extends AppCompatActivity {
     private boolean validateCriteriaForm() {
         String propType = getTrimmedText(etPropertyType);
         String suburb = getTrimmedText(etSuburb);
-        String price = getTrimmedText(etPriceRange);
 
         boolean isTypeValid = !propType.isEmpty();
         if (!isTypeValid) {
@@ -222,21 +295,14 @@ public class CriteriaActivity extends AppCompatActivity {
             tilSuburb.setError(null);
         }
 
-        boolean isPriceValid = !price.isEmpty();
-        if (!isPriceValid) {
-            tilPriceRange.setError("Price range is required");
-        } else {
-            tilPriceRange.setError(null);
-        }
-
-        return isTypeValid && isSuburbValid && isPriceValid;
+        return isTypeValid && isSuburbValid;
     }
 
     private void addPropertyFromForm() {
         String category = customerData.getSelectedCategory() != null ? customerData.getSelectedCategory() : "General";
         String propType = getTrimmedText(etPropertyType);
         String suburb = getTrimmedText(etSuburb);
-        String price = getTrimmedText(etPriceRange);
+        String price = tvSelectedPriceRange.getText().toString();
         String notes = getTrimmedText(etNotes);
         String imageUriStr = selectedPhotoUri != null ? selectedPhotoUri.toString() : null;
 
@@ -253,13 +319,14 @@ public class CriteriaActivity extends AppCompatActivity {
     private void clearForm() {
         etPropertyType.setText("", false);
         etSuburb.setText("");
-        etPriceRange.setText("");
         etNotes.setText("");
 
         tilPropertyType.setError(null);
         tilSuburb.setError(null);
-        tilPriceRange.setError(null);
         tilNotes.setError(null);
+
+        rangeSliderPrice.setValues(defaultMinPrice, defaultMaxPrice);
+        updatePriceRangeDisplay();
 
         selectedPhotoUri = null;
         ivPhotoPreview.setImageResource(R.drawable.ic_launcher_foreground);

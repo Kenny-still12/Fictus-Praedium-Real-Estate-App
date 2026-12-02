@@ -88,6 +88,7 @@ public class CriteriaActivity extends AppCompatActivity {
         setupPriceRangeSlider();
         setupRecyclerView();
         setupListeners();
+        setupEmailFab();
         updateCategoryBadge();
         updatePropertiesListUI();
 
@@ -97,6 +98,22 @@ public class CriteriaActivity extends AppCompatActivity {
                 returnResultAndFinish();
             }
         });
+    }
+
+    private void setupEmailFab() {
+        android.view.View fabEmail = findViewById(R.id.fabEmail);
+        if (fabEmail != null) {
+            fabEmail.setOnClickListener(v -> {
+                Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                emailIntent.setData(Uri.parse("mailto:privacy@fictuspraedium.example"));
+                emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.email_subject_default));
+                try {
+                    startActivity(emailIntent);
+                } catch (android.content.ActivityNotFoundException e) {
+                    Toast.makeText(this, R.string.toast_no_email_app, Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
     }
 
     private void returnResultAndFinish() {

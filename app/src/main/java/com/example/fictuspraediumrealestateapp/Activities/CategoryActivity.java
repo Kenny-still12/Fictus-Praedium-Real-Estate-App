@@ -2,6 +2,7 @@ package com.example.fictuspraediumrealestateapp.Activities;
 
 import android.content.Intent;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.widget.RadioButton;
 import android.widget.Toast;
@@ -83,9 +84,26 @@ public class CategoryActivity extends AppCompatActivity {
         initViews();
         setupCategorySelection();
         setupListeners();
+        setupEmailFab();
 
         if (customerData.getSelectedCategory() != null) {
             selectCategory(customerData.getSelectedCategory());
+        }
+    }
+
+    private void setupEmailFab() {
+        android.view.View fabEmail = findViewById(R.id.fabEmail);
+        if (fabEmail != null) {
+            fabEmail.setOnClickListener(v -> {
+                Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                emailIntent.setData(Uri.parse("mailto:privacy@fictuspraedium.example"));
+                emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.email_subject_default));
+                try {
+                    startActivity(emailIntent);
+                } catch (android.content.ActivityNotFoundException e) {
+                    Toast.makeText(this, R.string.toast_no_email_app, Toast.LENGTH_SHORT).show();
+                }
+            });
         }
     }
 

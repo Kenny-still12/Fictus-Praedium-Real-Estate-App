@@ -116,6 +116,9 @@
     <string name="label_fair_trading">NSW Fair Trading</string>
     <string name="label_austrac">AUSTRAC</string>
 
+    <!-- Developer Attribution -->
+    <string name="developed_by">Developed by Kenneth Sonoda</string>
+
     <!-- Property Types -->
     <string-array name="property_types">
         <item>House</item>
